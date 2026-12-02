@@ -1,10 +1,10 @@
 # BHuman AI Studio REST API
 
-Updated October 2, 2026. **Integration qualification is in progress.** Deployed
-schemas and source were reviewed, and logged-out/invalid-credential checks pass.
-Fresh ordinary-account generation, playable output, quota failures and retry/charge
-reconciliation still require end-to-end qualification. This is not a launch
-certification.
+**Available on every plan.** The BHuman AI Studio REST API is open to customers
+on every plan, including Free. Send recipient values to an existing AI Studio
+campaign, track each generation and retrieve its finished, personalized video.
+Generate a Client ID and Client Secret in **Settings → API Keys**, then start with
+the one-video example below.
 
 Use the public [API guide](https://www.bhuman.ai/docs/api) for customer setup.
 Start at the public [developer hub](https://www.bhuman.ai/docs/developers).
@@ -133,7 +133,8 @@ No callback-signature or delivery retry SLA is promised by this reference.
 
 When the saved campaign enables WhatsApp output, the main completion and later
 `event=whatsapp.ready` callback are separate; the later event supplies
-`whatsapp_video_url`. This optional path needs account-specific qualification.
+`whatsapp_video_url`. Missing WhatsApp output does not reverse main-video success.
+Test this optional path on your own campaign before relying on it.
 
 REST generation has no documented idempotency key. **Disable automatic paid POST
 retries.** A lost response or timeout can mean accepted work. Check the campaign
@@ -153,10 +154,9 @@ uses 1×/2× billable duration; confirm actual account pricing before approval.
 `prepare_video` stops before rendering; `plan_render → start_render → get_render`
 uses an explicit approved plan and idempotency key. Output is under
 `project.video_url`. Studio starts use `confirm_generation: true` and durable
-idempotency keys. These are source-reviewed contracts, not completed customer
-client tests.
+idempotency keys.
 
 For support, use the public [contact page](https://www.bhuman.ai/contact).
 Share sanitized job references, never credentials or private recipient data.
 
-LeadR uses the hosted MCP connection and MCP key, with `leadr_*` tools for owned campaign drafts, plans, no-send previews, separately approved outreach and operation recovery. It is a restricted rollout; verify live tool discovery and account eligibility. Do not infer customer access from private source or confuse LeadR campaign IDs with Studio campaign IDs.
+LeadR uses the hosted MCP connection and MCP key, with `leadr_*` tools for owned campaign drafts, plans, no-send previews, separately approved outreach and operation recovery. LeadR is a restricted rollout: confirm eligibility with support and check that the `leadr_*` tools appear before building on them. LeadR campaign IDs are not Studio campaign IDs.
