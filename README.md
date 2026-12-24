@@ -35,8 +35,13 @@ Scale and Ultimate are account plans, not an API quota bypass; legacy/promotiona
 balances can have product restrictions. Confirm restricted access with support.
 
 Generation uses production credits. Review the exact campaign estimate; do not
-assume every quality/mode costs the same. No separate free API sandbox, fixed
-public per-minute REST limit or guaranteed rendering SLA is documented.
+assume every quality/mode costs the same. No fixed public per-minute REST limit or
+guaranteed rendering SLA is documented.
+
+**Test your setup for free.** `POST /api/ai_studio/generation/validate` checks a
+template and recipient values without making a video or using a credit. Send
+`video_instance_id` (your template ID), `variables` and `names` with the same REST
+credentials. A ready setup returns `validated: true` and `video_credits_used: 0`.
 
 ## REST authentication
 
